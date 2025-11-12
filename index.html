@@ -1,1 +1,367 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Aura Araya • Gen Z Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gradient: linear-gradient(90deg, #f43f5e 10%, #6366f1 50%, #10b981 90%);
+      --bg: #fcfcfd;
+      --card: #fff;
+      --primary: #6366f1;
+      --accent: #f43f5e;
+      --highlight: #10b981;
+      --textMain: #171717;
+      --textLight: #555;
+      --shadow: 0 8px 36px rgba(99, 102, 241, 0.13);
+      --radius: 20px;
+    }
+    body {
+      background: var(--bg);
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+      color: var(--textMain);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 970px;
+      margin: 0 auto;
+      padding: 42px 20px 20px;
+    }
+    header {
+      background: var(--gradient);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 28px 28px 28px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-img {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--card);
+      box-shadow: 0 2px 16px rgba(99,102,241, 0.15);
+      background: #fff;
+      animation: floatImg 4s ease-in-out infinite alternate;
+    }
+    @keyframes floatImg {
+      0% { transform: translateY(0);}
+      100% { transform: translateY(-12px);}
+    }
+    .profile-info h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.8rem;
+      color: var(--card);
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(99,102,241,0.12);
+    }
+    .profile-info h2 {
+      font-size: 1.22rem;
+      font-weight: 500;
+      color: var(--card);
+      margin-bottom: 17px;
+      letter-spacing: 1px;
+    }
+    .profile-info p {
+      color: #e0e7ff;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 470px;
+      text-shadow: 0 1px 4px rgba(99,102,241,0.11);
+    }
+    .profile-social {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .profile-social a {
+      background: var(--card);
+      color: var(--accent);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 2px 18px rgba(99,102,241,0.11);
+      transition: background 0.22s, color 0.18s, transform 0.22s;
+      cursor: pointer;
+    }
+    .profile-social a:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(1.08) rotate(-8deg);
+    }
+    section {
+      margin-bottom: 42px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--accent);
+      font-size: 1.53rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 1.2px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cards, .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 28px 20px 26px;
+      flex: 1 1 300px;
+      min-width: 270px;
+      transition: box-shadow 0.18s, transform 0.2s, border 0.2s;
+      border: 2px solid transparent;
+      position: relative;
+    }
+    .card:hover {
+      border: 2px solid var(--accent);
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 6px 32px rgba(244,63,94,0.13);
+    }
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.17rem;
+      margin-bottom: 12px;
+      font-family: 'Montserrat',sans-serif;
+      letter-spacing: 0.8px;
+    }
+    .card p {
+      color: var(--textLight);
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 0;
+    }
+    .skills-list {
+      gap: 14px;
+      margin-top: 6px;
+      margin-bottom: 9px;
+    }
+    .skill-item {
+      background: var(--accent);
+      color: var(--card);
+      border-radius: 16px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+      letter-spacing: 1px;
+      box-shadow: var(--shadow);
+      transition: background .18s, color .18s;
+    }
+    .skill-item:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 13px; top: 6px; bottom: 0;
+      width: 2.7px;
+      background: var(--primary);
+      border-radius: 2px;
+      opacity: .26;
+      z-index: 1;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      padding-left: 30px;
+      z-index: 2;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -2px; top: 7px;
+      width: 14px; height: 14px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--card);
+      box-shadow: 0 2px 9px rgba(99,102,241,0.14);
+      z-index: 3;
+      animation: bounceDot 3s infinite alternate;
+    }
+    @keyframes bounceDot {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px);}
+    }
+    .timeline-date {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 3px;
+      letter-spacing: 0.2px;
+    }
+    .timeline-desc {
+      font-size: 1.01rem;
+      color: var(--textMain);
+      font-weight: 400;
+    }
+    .card a {
+      color: var(--accent);
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .card a:hover {
+      text-decoration: none;
+      color: var(--primary);
+    }
+    footer {
+      text-align: center;
+      font-size: 1.13rem;
+      color: var(--textLight);
+      margin-top: 45px;
+      margin-bottom: 6px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Montserrat',sans-serif;
+    }
+    @media (max-width: 760px) {
+      .container { padding: 15px 4px;}
+      header { flex-direction: column; align-items: flex-start;}
+      .profile-img { margin-right:0; margin-bottom:11px;}
+      .cards { flex-direction: column;}
+      section { margin-bottom: 26px;}
+    }
+    @media (max-width: 480px) {
+      .profile-info h1 { font-size:2rem;}
+      .timeline-dot { left: -6px; width:11px; height:11px;}
+      .timeline { padding-left: 12px;}
+      .timeline-item { padding-left: 22px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="https://i.imgur.com/jQ6o14V.png" alt="Aura Araya" class="profile-img" />
+      <div class="profile-info">
+        <h1>Aura Araya</h1>
+        <h2>Gen Z • SMK • Web Developer Enthusiast</h2>
+        <p>
+          Hai! Aku Aura Araya. Siswa SMK penuh semangat inovasi dan digital, siap jadi bagian generasi profesional masa depan. Portfolio ini jadi bukti karya dan perjalanan belajarku, cocok buat kamu (HR, mentor, recruiter) yang ingin tau talenta Gen Z yang kreatif, adaptable, dan modern.
+        </p>
+        <div class="profile-social">
+          <a href="mailto:auraaraya@email.com" title="Email"><svg width="19" height="19" fill="currentColor"><path d="M2 4a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7.5 5.01 7.5-5.01V4a1 1 0 0 0-1-1H4zm14 2.383l-6.95 4.64a2 2 0 0 1-2.1 0L2 5.383V15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5.383z"/></svg></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" fill="currentColor"><circle cx="5" cy="6" r="1.2"/><rect x="2.7" y="7.5" width="4.6" height="7.8" rx="1"/><path d="M10.8 8.5c0-1.1.9-2 2-2s2 .9 2 2v6.8a1 1 0 0 1-1 1h-2V8.5z"/></svg></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" fill="currentColor"><circle cx="9" cy="9" r="3.4"/><rect x="2.1" y="2.1" width="13.8" height="13.8" rx="4"/><circle cx="13.3" cy="4.8" r="0.9"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <section>
+      <div class="section-title">Tentang Aura</div>
+      <div class="cards">
+        <div class="card">
+          <h3>Profil Singkat</h3>
+          <p>Siswa SMK jurusan Rekayasa Perangkat Lunak, antusias dalam web development, UI/UX dan dunia kreatif digital. Selalu update tren & teknologi, open-minded, siap beradaptasi!</p>
+        </div>
+        <div class="card">
+          <h3>Misi & Nilai</h3>
+          <p>Berkarya tak sekadar koding. Visi saya: membawa energi Gen Z yang smart, komunikatif dan kolaboratif ke digital workforce Indonesia. <em>Think big. Act young. Make impact!</em></p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="section-title">Keahlian Favorit</div>
+      <div class="skills-list">
+        <div class="skill-item">HTML5</div>
+        <div class="skill-item">CSS3</div>
+        <div class="skill-item">JavaScript</div>
+        <div class="skill-item">Bootstrap</div>
+        <div class="skill-item">Figma</div>
+        <div class="skill-item">UI/UX Design</div>
+        <div class="skill-item">Canva</div>
+        <div class="skill-item">Teamwork</div>
+        <div class="skill-item">Public Speaking</div>
+        <div class="skill-item">Creative Problem Solving</div>
+      </div>
+    </section>
+    <section>
+      <div class="section-title">Pendidikan & Pengalaman</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2022 - Sekarang</div>
+          <div class="timeline-desc">Siswa SMK Rekayasa Perangkat Lunak, aktif dalam tim IT & web kreatif sekolah.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2023 - 2024</div>
+          <div class="timeline-desc">Bootcamp Web Development: Belajar HTML, CSS, JS, UI/UX, Figma.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024</div>
+          <div class="timeline-desc">Juara 2 Lomba Desain Web Antar SMK se-Kota.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024</div>
+          <div class="timeline-desc">Magang sebagai Asisten Web Designer di Startup lokal.</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="section-title">Karya Terbaik</div>
+      <div class="cards">
+        <div class="card">
+          <h3>SMK School Website</h3>
+          <p>Landing page sekolah dengan style Gen Z, responsif & modern. <a href="#">Demo</a></p>
+        </div>
+        <div class="card">
+          <h3>Mockup Aplikasi Belajar</h3>
+          <p>Desain UI mobile app pendidikan berbasis Figma & Canva. <a href="#">Gambar</a></p>
+        </div>
+        <div class="card">
+          <h3>Poster Digital</h3>
+          <p>Poster kreatif event sekolah, desain penuh warna yang viral di Instagram. <a href="#">View</a></p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="section-title">Hubungi Aura</div>
+      <div class="cards">
+        <div class="card">
+          <h3>Email </h3>
+          <p><a href="mailto:auraaraya@email.com">auraaraya@email.com</a></p>
+        </div>
+        <div class="card">
+          <h3>WhatsApp</h3>
+          <p><a href="https://wa.me/628123456789">+62 812-3456-789</a></p>
+        </div>
+        <div class="card">
+          <h3>LinkedIn</h3>
+          <p><a href="https://linkedin.com/in/auraaraya" target="_blank" rel="noopener">linkedin.com/in/auraaraya</a></p>
+        </div>
+      </div>
+    </section>
+    <footer>
+      &copy; 2025 Aura Araya • Gen Z Portfolio. Dibuat dengan energi & passion menuju masa depan!
+    </footer>
+  </div>
+</body>
+</html>
